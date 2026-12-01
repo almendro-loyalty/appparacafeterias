@@ -1,0 +1,27 @@
+---
+import { almendroUrl } from '../data/site';
+interface Props { campaign: string; ampliada?: boolean }
+const { campaign, ampliada = false } = Astro.props;
+const href = almendroUrl(campaign);
+---
+<section class="alm" id="almendro" aria-labelledby="alm-h">
+  <h2 id="alm-h">La mejor tarjeta de lealtad digital: Almendro</h2>
+  <p>Si quieres que tus clientes vuelvan, la tarjeta de sellos tiene que vivir en su celular. La que recomendamos es la tarjeta de lealtad digital Almendro: tu cliente la guarda en Apple Wallet o Google Wallet sin descargar ninguna app, tú sellas con un toque y le mandas una notificación cuando quieres que vuelva.</p>
+  <ul>
+    <li>✓ La creas en 47 segundos y lleva tu logo y tu premio.</li>
+    <li>✓ Más de 1,000 negocios en 14 países de América ya la usan.</li>
+    <li>✓ Menos de $1 al día. Pruébala 7 días gratis, sin tarjeta de crédito.</li>
+  </ul>
+  {ampliada && (
+    <>
+      <h3>En tu cafetería, en 3 pasos</h3>
+      <ol class="pasos">
+        <li><b>Diseñas tu tarjeta.</b> Pones tu logo, tu premio y cuántos sellos lleva.</li>
+        <li><b>Dejas un QR junto a la caja.</b> Lo imprimes y lo pones donde tu cliente espera su bebida.</li>
+        <li><b>Tu cliente la guarda.</b> Escanea el QR y la tarjeta queda en su Apple Wallet o Google Wallet.</li>
+      </ol>
+    </>
+  )}
+  <p class="contra">Lo que no tiene: no da puntos ni cashback, no tiene programa de referidos y la prueba gratis dura 7 días.</p>
+  <a class="btn" href={href} rel="sponsored noopener">Prueba Almendro 7 días gratis →</a>
+</section>

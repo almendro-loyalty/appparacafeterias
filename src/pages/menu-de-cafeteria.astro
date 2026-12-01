@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Menú de cafetería', path: '/menu-de-cafeteria/' }];
+const faq = [
+  { q: '¿En qué moneda pongo los precios?', a: 'En la tuya. Escribe el símbolo que uses (por ejemplo $, S/, Q, ₡ o Bs) y los precios como los cobras en caja.' },
+  { q: '¿Cómo lo imprimo?', a: 'Toca «Imprimir menú». En la ventana de impresión elige tu impresora o «Guardar como PDF». Sale una hoja solo con el menú, sin el resto de la página.' },
+  { q: '¿Se guarda mi menú?', a: 'No. Todo se arma en tu navegador. Si cierras la página, se borra; imprímelo o guárdalo como PDF antes de salir.' },
+];
+---
+<Base
+  title="Menú de cafetería: arma e imprime el tuyo gratis"
+  description="Armador de menú de cafetería: escribe tus categorías, productos y precios en tu moneda y imprime una hoja lista para el mostrador. Gratis, sin registro."
+  path="/menu-de-cafeteria/"
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>Arma el menú de tu cafetería</h1>
+  <p class="lead">Escribe tus productos y tus precios en tu moneda. La hoja se arma sola abajo y la imprimes o la guardas como PDF.</p>
+
+  <section class="tool no-print" id="armador" aria-label="Armador de menú">
+    <div class="fila2">
+      <div class="campo"><label for="m-nombre">Nombre de tu cafetería</label><input id="m-nombre" type="text" maxlength="40" value="Mi Cafetería"></div>
+      <div class="campo"><label for="m-moneda">Símbolo de tu moneda</label><input id="m-moneda" type="text" maxlength="4" value="$"></div>
+    </div>
+    <span class="lbl" id="m-est-l">Estilo de la hoja</span>
+    <div class="chips campo" role="group" aria-labelledby="m-est-l" id="m-estilos">
+      <button type="button" class="chip" data-v="claro" aria-pressed="true">Claro (gasta poca tinta)</button>
+      <button type="button" class="chip" data-v="pizarron" aria-pressed="false">Pizarrón</button>
+    </div>
+    <div id="m-cats"></div>
+    <div class="m-acciones">
+      <button type="button" class="btn sec mini" id="m-addcat">+ Agregar categoría</button>
+      <button type="button" class="btn" id="m-print">Imprimir menú</button>
+    </div>
+    <p class="ayuda">Los productos de ejemplo vienen sin precio: escribe los tuyos. Deja vacío un renglón para borrarlo de la hoja.</p>
+  </section>
+
+  <section id="hoja-wrap" aria-label="Vista previa del menú">
+    <h2 class="no-print">Así queda tu hoja</h2>
+    <div id="hoja" class="hoja claro"></div>
+    <p class="no-print centro"><button type="button" class="btn" id="m-print2">Imprimir menú</button></p>
+  </section>
+
+  <div class="no-print">
+    <article class="prosa">
+      <h2>Cómo ordenar un menú de cafetería que venda</h2>
+      <p>Tu cliente lee el menú parado, con prisa y con gente detrás. Un menú que vende no es el que tiene más cosas, sino el que ayuda a decidir en segundos. Estas reglas sirven para una hoja impresa, un pizarrón o una pantalla:</p>
+      <ol>
+        <li><b>Pocas categorías, en el orden en que se piden.</b> Primero lo caliente, después lo frío y al final lo de comer. Cuatro o cinco categorías alcanzan para la mayoría de las cafeterías de barrio.</li>
+        <li><b>Nombres que se entiendan.</b> Si usas un nombre propio para una bebida («El Mañanero»), di debajo qué lleva. Nadie pide lo que no entiende.</li>
+        <li><b>Un tamaño, o dos bien marcados.</b> Cada tamaño extra es una pregunta más en la caja. Si manejas dos, ponlos en columnas con el mismo orden siempre.</li>
+        <li><b>Precios sin símbolos de más.</b> Escribe el precio limpio, alineado a la derecha, para que el ojo lea el producto primero.</li>
+        <li><b>Destaca lo que más te deja.</b> Saca con la <a href="/costo-por-taza/">calculadora de costo por taza</a> qué bebidas tienen mejor margen y ponlas arriba de su categoría.</li>
+      </ol>
+
+      <h2>Categorías que suelen funcionar</h2>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Categoría</th><th>Qué va</th><th>Consejo</th></tr></thead>
+          <tbody>
+            <tr><td>Calientes con café</td><td>Espresso, americano, capuchino, latte, cortado, moca.</td><td>Ordénalos de más corto a más largo; el cliente entiende la escalera.</td></tr>
+            <tr><td>Fríos</td><td>Café frío, frappé, bebidas con hielo.</td><td>Si cambian con la temporada, déjalos en un pizarrón aparte.</td></tr>
+            <tr><td>Sin café</td><td>Chocolate, té, infusiones, bebidas para niños.</td><td>Sirve para el acompañante que no toma café.</td></tr>
+            <tr><td>Para comer</td><td>Pan dulce, sándwiches, galletas, postres.</td><td>Pon una sugerencia de combinación con una bebida.</td></tr>
+            <tr><td>Extras</td><td>Leche vegetal, carga extra, jarabes.</td><td>Ponlos al final, en una línea, con su precio.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Dónde poner el menú</h2>
+      <p>La hoja impresa funciona en la mesa, en la barra y pegada en la vitrina para el que pasa por la calle. Si tienes pizarrón, úsalo para lo del día y deja la hoja para lo fijo: así no tienes que borrar y reescribir los precios cada vez que cambian. Plastifica la hoja o métela en una mica para que aguante las manchas de café.</p>
+      <p>¿Todavía no tienes nombre para ponerle arriba? Usa el <a href="/nombres-para-cafeteria/">generador de nombres para cafetería</a>. Y si estás armando el negocio desde cero, revisa la <a href="/equipo-para-cafeteria/">lista de equipo para cafetería</a>.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </article>
+  </div>
+</Base>
+
+<style is:global>
+.m-cat{border-top:1px solid var(--linea);padding:14px 0 6px}
+.m-cat-h{display:flex;gap:8px;align-items:end;margin-bottom:8px}
+.m-cat-h .campo{flex:1;margin:0}
+.m-row{display:grid;grid-template-columns:1fr 92px 44px;gap:6px;margin-bottom:6px}
+.m-row input{min-height:44px;font-size:16px;padding:6px 10px}
+.m-x{min-height:44px;border:2px solid var(--linea);border-radius:8px;background:#fff;color:var(--cafe);font:800 18px 'Nunito Sans',sans-serif;cursor:pointer}
+.centro{text-align:center}
+.m-acciones{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 8px}
+.hoja{max-width:600px;aspect-ratio:8.5/11;margin:0 auto 28px;padding:7% 8%;border-radius:6px;box-shadow:0 2px 18px #3b241833;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact;container-type:inline-size}
+.hoja.claro{background:#fff;color:var(--cafe)}
+.hoja.pizarron{background:#2b1a11;color:#f4ead9}
+.hoja h2{font-size:9cqw;text-align:center;margin:0 0 1cqw;color:inherit}
+.hoja .hs{text-align:center;font-size:2.6cqw;letter-spacing:.2em;text-transform:uppercase;margin:0 0 5cqw;opacity:.8}
+.hoja h3{font-size:4.6cqw;margin:4cqw 0 1.4cqw;color:var(--terra);border-bottom:.3cqw solid currentColor;padding-bottom:.6cqw}
+.hoja.pizarron h3{color:#e7a27f}
+.hoja ul{list-style:none;padding:0;margin:0}
+.hoja li{display:flex;align-items:baseline;gap:1.6cqw;font-size:3.2cqw;margin:0 0 1.1cqw;line-height:1.35}
+.hoja li::after{content:'';order:1;flex:1;border-bottom:.3cqw dotted currentColor;opacity:.5}
+.hoja li span:last-child{order:2;font-weight:800;white-space:nowrap}
+@media print{
+  @page{margin:0}
+  main{padding:0;max-width:none}
+  main>*:not(#hoja-wrap){display:none!important}
+  #hoja-wrap{display:block!important}
+  .hoja{box-shadow:none;border-radius:0;max-width:none;width:100vw;height:100vh;aspect-ratio:auto;margin:0}
+}
+</style>
+
+<script>
+const add = <T,>(a: T[], ...x: T[]) => { a.splice(a.length, 0, ...x); return a.length; };
+type Item = { n: string; p: string };
+type Cat = { t: string; items: Item[] };
+const cats: Cat[] = [
+  { t: 'Calientes', items: ['Espresso', 'Americano', 'Cortado', 'Capuchino', 'Latte', 'Chocolate caliente'].map((n) => ({ n, p: '' })) },
+  { t: 'Fríos', items: ['Café frío', 'Frappé de café', 'Limonada'].map((n) => ({ n, p: '' })) },
+  { t: 'Para comer', items: ['Croissant', 'Sándwich del día', 'Galleta de la casa'].map((n) => ({ n, p: '' })) },
+];
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const nombre = $('#m-nombre') as HTMLInputElement, moneda = $('#m-moneda') as HTMLInputElement;
+const box = $('#m-cats'), hoja = $('#hoja');
+const el = (tag: string, props: Record<string, any> = {}, ...kids: (Node | string)[]) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+function editor() {
+  box.replaceChildren(...cats.map((c, ci) => {
+    const t = el('input', { type: 'text', value: c.t, id: `c${ci}`, maxLength: 30 }) as HTMLInputElement;
+    t.oninput = () => { c.t = t.value; hojaR(); };
+    const del = el('button', { type: 'button', className: 'm-x', textContent: '×', title: 'Quitar categoría' });
+    del.setAttribute('aria-label', `Quitar la categoría ${c.t}`);
+    del.onclick = () => { cats.splice(ci, 1); editor(); };
+    const rows = c.items.map((it, ii) => {
+      const n = el('input', { type: 'text', value: it.n, maxLength: 40 }) as HTMLInputElement;
+      n.setAttribute('aria-label', `Producto ${ii + 1} de ${c.t}`);
+      const p = el('input', { type: 'text', value: it.p, inputMode: 'decimal', placeholder: 'Precio', maxLength: 10 }) as HTMLInputElement;
+      p.setAttribute('aria-label', `Precio de ${it.n || 'producto ' + (ii + 1)}`);
+      n.oninput = () => { it.n = n.value; hojaR(); };
+      p.oninput = () => { it.p = p.value; hojaR(); };
+      const x = el('button', { type: 'button', className: 'm-x', textContent: '×' });
+      x.setAttribute('aria-label', `Quitar ${it.n || 'producto'}`);
+      x.onclick = () => { c.items.splice(ii, 1); editor(); };
+      return el('div', { className: 'm-row' }, n, p, x);
+    });
+    const masBtn = el('button', { type: 'button', className: 'btn sec mini', textContent: '+ Producto' });
+    masBtn.onclick = () => { add(c.items, { n: '', p: '' }); editor(); (box.querySelectorAll(`.m-cat`)[ci].querySelectorAll('.m-row input')[c.items.length * 2 - 2] as HTMLInputElement)?.focus(); };
+    const lab = el('label', { htmlFor: `c${ci}`, textContent: `Categoría ${ci + 1}` });
+    return el('div', { className: 'm-cat' }, el('div', { className: 'm-cat-h' }, el('div', { className: 'campo' }, lab, t), del), ...rows, masBtn);
+  }));
+  hojaR();
+}
+function hojaR() {
+  const m = moneda.value.trim();
+  const kids: Node[] = [el('h2', { textContent: nombre.value.trim() || 'Mi Cafetería' }), el('p', { className: 'hs', textContent: 'Menú' })];
+  for (const c of cats) {
+    const items = c.items.filter((i) => i.n.trim());
+    if (!items.length) continue;
+    add(kids, el('h3', { textContent: c.t }));
+    add(kids, el('ul', {}, ...items.map((i) => el('li', {}, el('span', { textContent: i.n.trim() }), el('span', { textContent: i.p.trim() ? `${m} ${i.p.trim()}`.trim() : '—' })))));
+  }
+  hoja.replaceChildren(...kids);
+}
+nombre.oninput = hojaR; moneda.oninput = hojaR;
+$('#m-addcat').onclick = () => { add(cats, { t: 'Nueva categoría', items: [{ n: '', p: '' }] }); editor(); };
+$('#m-print').onclick = () => window.print();
+$('#m-print2').onclick = () => window.print();
+document.querySelectorAll<HTMLButtonElement>('#m-estilos .chip').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#m-estilos .chip').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true'); hoja.className = 'hoja ' + b.dataset.v;
+}));
+editor();
+</script>

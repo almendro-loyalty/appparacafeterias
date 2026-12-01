@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import { HERRAMIENTAS, GUIAS } from '../data/site';
+---
+<Base
+  title="App para cafeterías: nombres, menú y costo por taza"
+  description="Herramientas y guías gratis para dueños de cafetería: genera el nombre de tu café, arma tu menú, calcula el costo por taza y haz que tus clientes vuelvan."
+  path="/"
+  sticky
+>
+  <section class="hero">
+    <div>
+      <span class="kicker">Revista para dueños de cafetería</span>
+      <h1>Nombres, menú y números para tu cafetería</h1>
+      <p>Herramientas gratis para el que abre la cortina cada mañana. Todo corre en tu navegador, sin registrarte.</p>
+      <a class="btn" href="/nombres-para-cafeteria/">Genera el nombre de tu café</a>
+    </div>
+    <div class="pizarra">
+      <h2>Las herramientas</h2>
+      <p>Gratis, en tu moneda y desde el celular.</p>
+      <ul class="herr">
+        {HERRAMIENTAS.map((h, i) => (
+          <li><a href={h.href}><span class="n">{i + 1}</span><b>{h.t}</b><span>{h.d} <i>{h.cta} →</i></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="g-h">
+    <h2 id="g-h">Guías para abrir y llenar tu cafetería</h2>
+    <p class="lead">Escritas para el dueño que hace de todo: barista, cajero y contador. Sin cifras de relleno: donde hace falta un número, te enseñamos a sacarlo con los tuyos.</p>
+    <ul class="guias">
+      {GUIAS.map((g) => <li><a href={g.href}>{g.t}</a><p>{g.d}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="prosa" aria-labelledby="q-h">
+    <h2 id="q-h">¿Por dónde empiezo?</h2>
+    <p><b>Si todavía no abres:</b> empieza por <a href="/como-poner-una-cafeteria/">cómo poner una cafetería</a>, pasa al <a href="/plan-de-negocio-cafeteria/">plan de negocio</a> y arma tu lista con la guía de <a href="/equipo-para-cafeteria/">equipo para cafetería</a>. El nombre lo puedes sacar hoy mismo con el <a href="/nombres-para-cafeteria/">generador</a>.</p>
+    <p><b>Si ya tienes la cafetería abierta:</b> revisa tus precios con la <a href="/costo-por-taza/">calculadora de costo por taza</a>, pasa tu pizarrón a un <a href="/menu-de-cafeteria/">menú impreso</a> y trabaja lo que más paga a largo plazo: <a href="/que-tus-clientes-vuelvan/">que tus clientes vuelvan</a>.</p>
+    <p><b>Si quieres subir de nivel tu barra:</b> lee qué cambia en una <a href="/cafeteria-de-especialidad/">cafetería de especialidad</a>, desde el grano hasta cómo se lo cuentas al cliente.</p>
+  </section>
+
+  <Almendro campaign="home" />
+</Base>

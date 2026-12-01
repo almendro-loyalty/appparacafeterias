@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Transicion from '../components/Transicion.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Costo por taza', path: '/costo-por-taza/' }];
+const faq = [
+  { q: '¿Por qué la calculadora no incluye la renta y la luz?', a: 'Porque esos gastos no cambian por cada taza que vendes. Se pagan con el margen de todas las tazas del mes. Para saber si te alcanza, multiplica tu margen por taza por las tazas que vendes al mes y compáralo con tus gastos fijos.' },
+  { q: '¿Cuántos gramos de café lleva una taza?', a: 'Depende de tu receta. Pesa el café molido que usas en una bebida con una báscula de cocina y usa ese número; si cambias de receta, vuelve a calcular.' },
+  { q: '¿Se guardan mis números?', a: 'No. La calculadora corre en tu navegador y no manda nada a ningún servidor.' },
+];
+const campos = [
+  { id: 'bolsa', l: 'Precio de la bolsa de café', v: 300, h: 'Lo que pagas por la bolsa, en tu moneda.' },
+  { id: 'gbolsa', l: 'Gramos que trae la bolsa', v: 1000, h: '1 kg = 1000 g.' },
+  { id: 'gtaza', l: 'Gramos de café por taza', v: 18, h: 'Pesa tu receta con una báscula.' },
+  { id: 'litro', l: 'Precio del litro de leche', v: 25, h: 'Pon 0 si la bebida no lleva leche.' },
+  { id: 'ml', l: 'Mililitros de leche por taza', v: 180, h: 'Mide con una jarra graduada.' },
+  { id: 'vaso', l: 'Vaso, tapa y servilleta por taza', v: 6, h: 'Pon 0 si sirves en taza de loza.' },
+  { id: 'otros', l: 'Azúcar, jarabe y otros por taza', v: 2, h: 'Un cálculo aproximado basta.' },
+  { id: 'hora', l: 'Pago por hora de quien prepara', v: 60, h: 'Incluye tu propio tiempo si eres tú.' },
+  { id: 'porhora', l: 'Bebidas que prepara en una hora', v: 20, h: 'En una hora normal, no en la más llena.' },
+  { id: 'precio', l: 'Precio de venta de la taza', v: 60, h: 'Lo que cobras en caja.' },
+];
+---
+<Base
+  title="Costo por taza de café: calculadora de margen"
+  description="Calcula cuánto te cuesta cada taza de café: café, leche, vaso y mano de obra. Ve tu margen por taza en tu moneda y cuánto te deja un cliente que vuelve."
+  path="/costo-por-taza/"
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>¿Cuánto te cuesta cada taza de café?</h1>
+  <p class="lead">Pon lo que pagas por el café, la leche, el vaso y la mano de obra. La calculadora te dice el costo de cada taza, cuánto te queda y cuánto vale un cliente que regresa.</p>
+
+  <section class="tool" id="calculadora" aria-label="Calculadora de costo por taza">
+    <span class="ejemplo">Valores de ejemplo: cámbialos por los tuyos, en tu moneda</span>
+    <form id="ct" class="ct-grid" novalidate>
+      {campos.map((c) => (
+        <div class="campo">
+          <label for={c.id}>{c.l}</label>
+          <input id={c.id} name={c.id} type="number" inputmode="decimal" min="0" step="any" value={c.v}>
+          <p class="ayuda">{c.h}</p>
+        </div>
+      ))}
+      <button type="submit" class="btn">Calcular</button>
+    </form>
+    <div class="res" id="res" aria-live="polite">
+      <h2>Tu taza</h2>
+      <div class="tabla ct-t"><table>
+        <tbody>
+          <tr><th>Café</th><td id="r-cafe"></td></tr>
+          <tr><th>Leche</th><td id="r-leche"></td></tr>
+          <tr><th>Vaso, tapa y servilleta</th><td id="r-vaso"></td></tr>
+          <tr><th>Azúcar y otros</th><td id="r-otros"></td></tr>
+          <tr><th>Mano de obra</th><td id="r-mo"></td></tr>
+          <tr class="tot"><th>Costo por taza</th><td id="r-costo"></td></tr>
+          <tr class="tot"><th>Te queda por taza (margen)</th><td id="r-margen"></td></tr>
+        </tbody>
+      </table></div>
+      <p id="r-frase"></p>
+    </div>
+  </section>
+
+  <Transicion campaign="costo-por-taza" titulo="Para que ese cliente vuelva, dale una razón" id="transicion" oculto>
+    <p slot="dato" class="dato" id="t-dato"></p>
+    <Fragment slot="chip">
+      <p class="aim">Usa estos datos en el registro:</p>
+      <div class="aim-chip"><span id="t-chip">10 sellos · 1 café gratis</span><button type="button" class="btn sec mini" id="t-copiar">Copiar</button></div>
+      <p class="ayuda" id="t-premio"></p>
+    </Fragment>
+  </Transicion>
+
+  <article class="prosa">
+    <h2>Cómo se calcula el costo por taza</h2>
+    <p>El costo por taza suma solo lo que gastas cada vez que preparas una bebida. Son cinco partes y cada una es una regla de tres:</p>
+    <ol>
+      <li><b>Café:</b> precio de la bolsa ÷ gramos de la bolsa × gramos por taza.</li>
+      <li><b>Leche:</b> precio del litro ÷ 1000 × mililitros por taza.</li>
+      <li><b>Vaso, tapa y servilleta:</b> lo que te cuesta cada juego (precio del paquete ÷ piezas del paquete).</li>
+      <li><b>Azúcar, jarabe y otros:</b> una estimación por taza.</li>
+      <li><b>Mano de obra:</b> pago por hora ÷ bebidas que se preparan en una hora.</li>
+    </ol>
+    <p>El <b>margen por taza</b> es el precio de venta menos ese costo. De ese margen salen la renta, la luz, el gas, el agua, los permisos y tu ganancia.</p>
+
+    <h2>Ejemplo de la cuenta</h2>
+    <p>Ejemplo con los valores que trae la calculadora, en «tu moneda» (no son precios reales de ningún país):</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Parte</th><th>Cuenta</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Café</td><td>300 ÷ 1000 × 18</td><td>5.40</td></tr>
+        <tr><td>Leche</td><td>25 ÷ 1000 × 180</td><td>4.50</td></tr>
+        <tr><td>Vaso, tapa y servilleta</td><td>—</td><td>6.00</td></tr>
+        <tr><td>Azúcar y otros</td><td>—</td><td>2.00</td></tr>
+        <tr><td>Mano de obra</td><td>60 ÷ 20</td><td>3.00</td></tr>
+        <tr><td><b>Costo por taza</b></td><td>suma</td><td><b>20.90</b></td></tr>
+        <tr><td><b>Margen</b></td><td>60 − 20.90</td><td><b>39.10</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>En el ejemplo, el vaso desechable cuesta más que el café. Pasa seguido: por eso conviene revisar el costo de lo que se tira, no solo el del grano.</p>
+
+    <h2>Cinco formas de mejorar tu margen sin subir el precio</h2>
+    <ul>
+      <li><b>Pesa tu receta.</b> Si cada barista pone café «a ojo», unas tazas llevan de más. Una báscula en la barra paga su costo rápido.</li>
+      <li><b>Cuida la leche.</b> Calienta solo la que vas a usar; la leche que se recalienta se tira.</li>
+      <li><b>Ofrece taza de loza para tomar ahí.</b> Te ahorras el vaso, la tapa y la servilleta.</li>
+      <li><b>Pide cotizaciones.</b> Compara al menos tres proveedores de café y de desechables cada cierto tiempo, con la misma cantidad y calidad.</li>
+      <li><b>Haz que tu cliente vuelva.</b> Un cliente que regresa no te cuesta publicidad. Lee cómo lograrlo en <a href="/que-tus-clientes-vuelvan/">que tus clientes vuelvan</a>.</li>
+    </ul>
+
+    <h2>Qué hacer con este número</h2>
+    <p>Calcula el costo de cada bebida de tu <a href="/menu-de-cafeteria/">menú de cafetería</a> y ordénalas por margen: las que más te dejan van arriba y son las que recomiendas. Si estás armando el proyecto, lleva estos números a tu <a href="/plan-de-negocio-cafeteria/">plan de negocio</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+</Base>
+
+<style is:global>
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 16px}
+.ct-grid .btn{grid-column:1/-1;justify-self:start;margin-bottom:12px}
+.ct-t{background:transparent;border-color:#f4ead933}
+.ct-t table{min-width:0;color:var(--crema)}
+.ct-t th,.ct-t td{border-color:#f4ead933}
+.ct-t td{text-align:right;font-weight:700;white-space:nowrap}
+.ct-t .tot th,.ct-t .tot td{font-size:18px;font-weight:800}
+#r-frase{margin:0;font-size:16px}
+</style>
+
+<script>
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const v = (id: string) => { const n = parseFloat(($('#' + id) as HTMLInputElement).value.replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
+const f = (n: number) => n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const trans = $('#transicion');
+function calc(mostrar: boolean) {
+  const cafe = v('gbolsa') ? (v('bolsa') / v('gbolsa')) * v('gtaza') : 0;
+  const leche = (v('litro') / 1000) * v('ml');
+  const vaso = v('vaso'), otros = v('otros');
+  const mo = v('porhora') ? v('hora') / v('porhora') : 0;
+  const costo = cafe + leche + vaso + otros + mo;
+  const precio = v('precio');
+  const margen = precio - costo;
+  const set = (id: string, n: number) => ($('#' + id).textContent = f(n));
+  set('r-cafe', cafe); set('r-leche', leche); set('r-vaso', vaso); set('r-otros', otros); set('r-mo', mo); set('r-costo', costo); set('r-margen', margen);
+  const pct = precio ? Math.round((margen / precio) * 100) : 0;
+  $('#r-frase').textContent = precio
+    ? margen > 0
+      ? `De cada ${f(precio)} que cobras, ${f(costo)} se van en la taza y te quedan ${f(margen)} (${pct} % del precio) para pagar renta, servicios y tu ganancia.`
+      : `Con estos números pierdes ${f(-margen)} por taza: el costo es mayor que el precio de venta.`
+    : 'Escribe tu precio de venta para ver tu margen.';
+  if (margen > 0) {
+    $('#t-dato').innerHTML = '';
+    $('#t-dato').append('Cada cliente que vuelve una vez más a la semana te deja ', Object.assign(document.createElement('b'), { textContent: f(margen * 4) }), ` al mes de 4 semanas (${f(margen * 52)} al año) de margen, sin gastar en publicidad.`);
+    $('#t-premio').textContent = `Regalar 1 café cada 10 visitas te cuesta ${f(costo)} (tu costo), no ${f(precio)} (tu precio).`;
+    if (mostrar) trans.hidden = false;
+  } else trans.hidden = true;
+}
+const form = $('#ct') as HTMLFormElement;
+form.addEventListener('input', () => calc(true));
+form.addEventListener('submit', (e) => { e.preventDefault(); calc(true); });
+$('#t-copiar').addEventListener('click', async () => {
+  const t = $('#t-chip').textContent || '';
+  try { await navigator.clipboard.writeText(t); $('#t-copiar').textContent = 'Copiado'; }
+  catch { const r = document.createRange(); r.selectNodeContents($('#t-chip')); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r); }
+});
+calc(false);
+</script>

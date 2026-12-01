@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Nombres para cafetería', path: '/nombres-para-cafeteria/' }];
+const faq = [
+  { q: '¿Puedo usar cualquiera de estos nombres?', a: 'Los nombres salen de combinar palabras comunes, así que otro negocio podría usar uno parecido. Antes de pintar el letrero, búscalo en redes sociales y en mapas de tu ciudad, y consulta en la oficina de registro de marcas de tu país si está libre.' },
+  { q: '¿Guardan las palabras que escribo?', a: 'No. El generador corre en tu navegador y no manda nada a ningún servidor.' },
+  { q: '¿Es mejor un nombre en español o en inglés?', a: 'Depende de tu cliente. Si tu clientela es del barrio, un nombre en español que se diga fácil en voz alta suele funcionar mejor que uno que haya que deletrear.' },
+];
+---
+<Base
+  title="Nombres para cafetería: generador gratis de 12 ideas"
+  description="Generador de nombres para cafetería: elige un estilo, escribe una o dos palabras tuyas y recibe 12 nombres para tu café. Gratis y sin registrarte."
+  path="/nombres-para-cafeteria/"
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>Generador de nombres para tu cafetería</h1>
+  <p class="lead">Elige el estilo de tu café, escribe una o dos palabras que quieras que aparezcan (tu calle, tu apodo, tu ciudad) y te damos 12 nombres.</p>
+
+  <section class="tool" id="generador" aria-label="Generador de nombres">
+    <span class="lbl" id="est-l">Estilo</span>
+    <div class="chips campo" role="group" aria-labelledby="est-l" id="estilos">
+      <button type="button" class="chip" data-v="barrio" aria-pressed="true">De barrio</button>
+      <button type="button" class="chip" data-v="clasico" aria-pressed="false">Clásico</button>
+      <button type="button" class="chip" data-v="moderno" aria-pressed="false">Moderno</button>
+      <button type="button" class="chip" data-v="especialidad" aria-pressed="false">De especialidad</button>
+      <button type="button" class="chip" data-v="divertido" aria-pressed="false">Divertido</button>
+    </div>
+    <div class="campo">
+      <label for="kw">Palabras clave (opcional, hasta 2)</label>
+      <input id="kw" type="text" maxlength="40" placeholder="Ej.: Lucía, Alameda" autocomplete="off">
+      <p class="ayuda">Sepáralas con coma. Pueden ser un nombre, una calle, un barrio o algo que te guste.</p>
+    </div>
+    <button type="button" class="btn" id="otra">Dame otros 12 nombres</button>
+    <div class="res" aria-live="polite">
+      <h2 class="vh">Tus 12 nombres</h2>
+      <ol class="nombres" id="lista"></ol>
+    </div>
+  </section>
+
+  <article class="prosa">
+    <h2>Cómo elegir entre los 12</h2>
+    <p>Un buen nombre de cafetería se dice fácil, se recuerda después de oírlo una vez y cabe en un letrero, en un vaso y en el perfil de tus redes. Antes de enamorarte de uno, pásalo por estas cuatro pruebas:</p>
+    <ol>
+      <li><b>La prueba del teléfono.</b> Dilo en voz alta a alguien y pídele que lo escriba. Si lo escribe mal, tus clientes también lo buscarán mal.</li>
+      <li><b>La prueba del vaso.</b> Escríbelo a mano en un vaso o en una servilleta. Si no cabe sin apretar las letras, piensa en una versión corta.</li>
+      <li><b>La prueba del barrio.</b> Busca el nombre en mapas y en redes sociales de tu ciudad. Si ya hay un negocio de comida con un nombre igual o muy parecido, descártalo: vas a pelear por el mismo cliente en el buscador.</li>
+      <li><b>La prueba del registro.</b> Pregunta en la oficina de registro de marcas de tu país si el nombre está libre para cafeterías. Cada país tiene su trámite y su costo; pide la información directamente ahí.</li>
+    </ol>
+
+    <h2>Qué dice cada estilo de tu café</h2>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Estilo</th><th>Qué transmite</th><th>Le va a</th></tr></thead>
+        <tbody>
+          <tr><td>De barrio</td><td>Cercanía, el café de todos los días, el que te saluda por tu nombre.</td><td>Cafeterías de esquina, mostradores chicos, desayunos.</td></tr>
+          <tr><td>Clásico</td><td>Tradición, algo que lleva años aunque abras mañana.</td><td>Cafeterías con pan, centros históricos, públicos mayores.</td></tr>
+          <tr><td>Moderno</td><td>Diseño limpio, una sola palabra, fácil de convertir en logo.</td><td>Barras chicas, zonas de oficinas, café para llevar.</td></tr>
+          <tr><td>De especialidad</td><td>Que sabes de café: origen, tueste, método.</td><td>Barras con métodos de filtrado y granos de origen. Lee la guía de <a href="/cafeteria-de-especialidad/">cafetería de especialidad</a>.</td></tr>
+          <tr><td>Divertido</td><td>Humor y buena energía; se comparte en redes.</td><td>Carritos, puestos en ferias, públicos jóvenes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Errores comunes al ponerle nombre a una cafetería</h2>
+    <ul>
+      <li><b>Copiar a una cadena grande.</b> Un nombre que suena a otra marca confunde y te puede meter en problemas legales.</li>
+      <li><b>Usar una palabra que nadie sabe pronunciar.</b> Si tienes que explicar cómo se dice, pierdes la recomendación de boca en boca.</li>
+      <li><b>Atarte a un solo producto.</b> «La Casa del Capuchino» se queda corto el día que vendas desayunos.</li>
+      <li><b>Elegirlo sin ver el logo.</b> Pide un boceto rápido con dos o tres nombres finalistas; uno suele ganar en cuanto lo ves dibujado.</li>
+    </ul>
+
+    <h2>Después del nombre</h2>
+    <p>Con el nombre listo, lo siguiente es lo que va debajo del letrero: tu <a href="/menu-de-cafeteria/">menú de cafetería</a> con precios en tu moneda y los números que lo sostienen, que sacas con la <a href="/costo-por-taza/">calculadora de costo por taza</a>. Si todavía estás armando el proyecto, sigue con la guía de <a href="/como-poner-una-cafeteria/">cómo poner una cafetería</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+</Base>
+
+<style is:global>
+.nombres{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.nombres li{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#ffffff14;border-radius:8px;padding:6px 6px 6px 14px;font:400 21px/1.2 'DM Serif Display',Georgia,serif}
+.nombres button{flex:none;font:700 14px 'Nunito Sans',sans-serif;min-height:44px;min-width:44px;padding:6px 12px;border-radius:6px;border:1px solid #f4ead966;background:transparent;color:var(--crema);cursor:pointer}
+#otra{margin-bottom:14px}
+</style>
+
+<script>
+const add = <T,>(a: T[], ...x: T[]) => { a.splice(a.length, 0, ...x); return a.length; };
+const B: Record<string, { solos: string[]; con: string[] }> = {
+  barrio: {
+    solos: ['Café La Esquina', 'El Mostrador', 'Café de Paso', 'La Vecina Café', 'La Tacita', 'El Rincón del Café', 'La Ventanita', 'Café Buenos Días', 'La Parada Café', 'El Zaguán', 'Café Mi Barrio', 'La Banca Café', 'Café de la Cuadra', 'El Portoncito'],
+    con: ['Café {k}', 'El Rincón de {k}', 'La Tacita de {k}', 'Café de {k}', 'La Esquina de {k}', 'El Mostrador de {k}'],
+  },
+  clasico: {
+    solos: ['Café Colonial', 'Casa de Café La Plaza', 'Café del Portal', 'Café Real', 'La Taza del Centro', 'Café Imperial', 'Café de la Alameda', 'Casa del Café', 'Café Don Grano', 'Café de los Arcos', 'Café La Catedral', 'Café del Parque'],
+    con: ['Casa {k}', 'Café {k}', 'Café de {k}', 'Casa de Café {k}', 'Cafetería {k}', 'Café Don {k}'],
+  },
+  moderno: {
+    solos: ['Molienda', 'Grano Bar', 'Ritual Café', 'Pausa', 'Origen Bar', 'Nube Café', 'Bruma', 'Taller de Café', 'Punto Café', 'Cuarto Café', 'Brote', 'Norte Café', 'Vapor', 'Crema'],
+    con: ['{k} Café', 'Estudio {k}', '{k} Bar de Café', 'Barra {k}', '{k}', 'Taller {k}'],
+  },
+  especialidad: {
+    solos: ['Origen Café', 'Tueste Lento', 'Altura Café', 'Cosecha Tostadores', 'Cereza Café', 'Pergamino', 'Variedad', 'Filtro', 'Taza Limpia', 'Micro Lote', 'Café de Finca', 'Punto de Tueste'],
+    con: ['{k} Tostadores', '{k} Café de Origen', 'Tueste {k}', '{k} Barra de Especialidad', 'Finca {k}', '{k} Filtrados'],
+  },
+  divertido: {
+    solos: ['Despierta', 'El Cafecito', 'Mañanero', 'Grano a Grano', 'Recién Molido', 'Otro Cafecito', 'Sin Prisa', 'Doble Carga', 'Ojos Abiertos', 'La Cafetera Feliz', 'Café y Chisme', 'Taza Va'],
+    con: ['Cafecito {k}', '{k} Despierta', 'El Cafecito de {k}', '¡Hola, {k}!', '{k} con Leche', 'Doble {k}'],
+  },
+};
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const lista = $('#lista') as HTMLOListElement;
+const kw = $('#kw') as HTMLInputElement;
+let estilo = 'barrio';
+const mezcla = <T,>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const cap = (s: string) => s.trim().replace(/\s+/g, ' ').replace(/(^|\s)(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+function generar() {
+  const ks = kw.value.split(',').map(cap).filter(Boolean).slice(0, 2);
+  const b = B[estilo];
+  const out: string[] = [];
+  if (ks.length) {
+    const con = mezcla(b.con);
+    let i = 0;
+    while (out.length < 7 && i < con.length * ks.length) { const n = con[i % con.length].replace('{k}', ks[i % ks.length]); if (!out.includes(n)) add(out, n); i++; }
+  }
+  for (const n of mezcla(b.solos)) { if (out.length >= 12) break; if (!out.includes(n)) add(out, n); }
+  lista.replaceChildren(...mezcla(out).map((n) => {
+    const li = document.createElement('li');
+    const s = document.createElement('span'); s.textContent = n;
+    const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = 'Copiar'; bt.setAttribute('aria-label', `Copiar ${n}`);
+    bt.onclick = async () => { try { await navigator.clipboard.writeText(n); bt.textContent = 'Copiado'; } catch { bt.textContent = 'Selecciónalo'; } };
+    li.append(s, bt); return li;
+  }));
+}
+document.querySelectorAll<HTMLButtonElement>('#estilos .chip').forEach((c) => c.addEventListener('click', () => {
+  document.querySelectorAll('#estilos .chip').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+  c.setAttribute('aria-pressed', 'true'); estilo = c.dataset.v!; generar();
+}));
+kw.addEventListener('input', generar);
+$('#otra').addEventListener('click', generar);
+generar();
+</script>

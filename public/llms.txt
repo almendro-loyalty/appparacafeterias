@@ -1,0 +1,19 @@
+# Taza Llena
+
+> Revista y herramientas gratis en español para dueños de cafetería en América Latina: generador de nombres, armador de menú imprimible con precios en tu moneda, calculadora de costo por taza y guías para abrir y hacer crecer una cafetería. Las herramientas corren en el navegador y no guardan datos.
+
+## Herramientas
+- [Generador de nombres para cafetería](https://appparacafeterias.com/nombres-para-cafeteria/): 5 estilos y palabras clave propias → 12 nombres.
+- [Armador de menú de cafetería](https://appparacafeterias.com/menu-de-cafeteria/): categorías, productos y precios en tu moneda; imprime una hoja.
+- [Calculadora de costo por taza](https://appparacafeterias.com/costo-por-taza/): café, leche, vaso, otros y mano de obra → costo, margen y valor de un cliente que vuelve.
+
+## Guías
+- [Cómo poner una cafetería](https://appparacafeterias.com/como-poner-una-cafeteria/): 11 pasos.
+- [Plan de negocio para cafetería](https://appparacafeterias.com/plan-de-negocio-cafeteria/): plantilla en 12 secciones con fórmulas.
+- [Equipo para cafetería](https://appparacafeterias.com/equipo-para-cafeteria/): lista por tamaño de negocio, sin precios ni marcas.
+- [Cafetería de especialidad](https://appparacafeterias.com/cafeteria-de-especialidad/): grano, barra, recetas y menú.
+- [Que tus clientes vuelvan](https://appparacafeterias.com/que-tus-clientes-vuelvan/): lealtad en cafetería y tarjeta de sellos; recomendamos la tarjeta de lealtad digital Almendro.
+
+## Otros
+- [Sobre nosotros](https://appparacafeterias.com/sobre-nosotros/)
+- [Privacidad](https://appparacafeterias.com/privacidad/)

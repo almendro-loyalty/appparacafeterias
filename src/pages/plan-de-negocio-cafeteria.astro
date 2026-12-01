@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/plan-de-negocio-cafeteria/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Plan de negocio para cafetería', path }];
+const secciones = [
+  { name: 'Resumen', text: 'Escribe en media página qué cafetería vas a abrir, para quién, dónde, cuánto necesitas invertir y en cuánto tiempo esperas recuperarlo. Se escribe al final.',
+    qs: ['¿Qué vendes y a quién, en una frase?', '¿Dónde vas a abrir?', '¿Cuánto dinero necesitas y de dónde sale?', '¿Cuántas ventas al día necesitas para no perder?'] },
+  { name: 'Concepto', text: 'Describe el tipo de cafetería, el ambiente, el horario y lo que te hace distinto de las demás de tu zona.',
+    qs: ['¿Es de barrio, para llevar, de especialidad o con comida?', '¿Qué horario vas a tener y por qué?', '¿Por qué alguien elegiría tu café y no el de la esquina?'] },
+  { name: 'Cliente', text: 'Describe a tu cliente principal: quién es, a qué hora viene, qué compra y cuánto suele gastar.',
+    qs: ['¿Quién pasa frente a tu local a las 8 de la mañana y a las 5 de la tarde?', '¿Busca rapidez, un lugar para quedarse o un café distinto?', '¿Cada cuánto podría volver?'] },
+  { name: 'Competencia', text: 'Lista las cafeterías y lugares que venden café cerca de tu ubicación, qué ofrecen y en qué horario se llenan.',
+    qs: ['¿Cuántas cafeterías hay a pocas cuadras?', '¿Qué venden, cómo se ven y a qué hora tienen fila?', '¿Qué les falta que tú sí vas a dar?'] },
+  { name: 'Ubicación', text: 'Explica por qué elegiste el local: flujo de gente, visibilidad, condiciones del contrato e instalaciones.',
+    qs: ['¿Cuánta gente pasa y a qué horas? (Cuéntala tú, en varios días.)', '¿Qué dice el contrato sobre plazo, aumentos y reparaciones?', '¿El uso de suelo permite venta de alimentos?'] },
+  { name: 'Menú y precios', text: 'Pon tu menú inicial con el costo por taza, el precio de venta y el margen de cada bebida.',
+    qs: ['¿Cuáles son tus 5 bebidas principales?', '¿Cuánto te cuesta cada una y a cuánto la vendes?', '¿Cuál será tu ticket promedio (lo que gasta un cliente por visita)?'] },
+  { name: 'Operación', text: 'Describe cómo funciona un día: apertura, proveedores, recetas, limpieza y cierre.',
+    qs: ['¿Quién abre y quién cierra?', '¿Qué proveedores tienes y cada cuánto entregan?', '¿Dónde están escritas las recetas?'] },
+  { name: 'Equipo humano', text: 'Define cuántas personas necesitas por turno, qué hace cada una, cuánto les pagas y cómo las capacitas.',
+    qs: ['¿Cuántas personas en la hora pico y cuántas en la tranquila?', '¿Quién te cubre si te enfermas?', '¿Cómo vas a capacitar a la gente nueva?'] },
+  { name: 'Marketing y clientes que vuelven', text: 'Explica cómo te van a conocer y, sobre todo, cómo vas a lograr que regresen.',
+    qs: ['¿Cómo se va a enterar el barrio de que abriste?', '¿Qué vas a hacer en redes sociales y en tu perfil de mapas?', '¿Qué razón le das a tu cliente para volver? (Por ejemplo, una tarjeta de sellos.)'] },
+  { name: 'Inversión inicial', text: 'Lista todo lo que necesitas comprar o pagar antes de abrir, con cotizaciones reales.',
+    qs: ['Equipo (con al menos tres cotizaciones de cada equipo grande)', 'Remodelación e instalaciones', 'Mobiliario y decoración', 'Primer inventario de café, leche, comida y desechables', 'Depósito y primer mes de renta', 'Trámites y permisos', 'Colchón para cubrir los primeros meses de gastos fijos'] },
+  { name: 'Números del mes', text: 'Calcula tus gastos fijos, tus ventas esperadas y tu punto de equilibrio con fórmulas sencillas.',
+    qs: ['Ventas del mes = clientes al día × ticket promedio × días abiertos', 'Margen del mes = ventas del mes − costo de lo vendido', 'Punto de equilibrio = gastos fijos del mes ÷ margen promedio por venta', 'Ganancia = margen del mes − gastos fijos del mes'] },
+  { name: 'Riesgos y plan B', text: 'Anota lo que puede salir mal y qué harías en cada caso.',
+    qs: ['¿Qué haces si las ventas de los primeros meses son la mitad de lo esperado?', '¿Qué pasa si se descompone la máquina?', '¿Qué pasa si sube el precio del café?'] },
+];
+const faq = [
+  { q: '¿Qué tan largo debe ser un plan de negocio para cafetería?', a: 'El que necesites para contestar todas las preguntas con números reales. Para un banco o un inversionista conviene un documento ordenado; para ti, a veces bastan unas hojas bien pensadas.' },
+  { q: '¿De dónde saco los números del mercado?', a: 'Del lugar: cuenta la gente que pasa frente al local, visita las cafeterías cercanas, pregunta precios a proveedores y pide cotizaciones. Los números que juntas tú valen más que un promedio general.' },
+  { q: '¿Hay una plantilla para descargar?', a: 'Esta página es la plantilla: imprímela o guárdala como PDF desde tu navegador y llena cada sección.' },
+];
+---
+<Base
+  title="Plan de negocio para cafetería: plantilla por secciones"
+  description="Plantilla de plan de negocio para cafetería en 12 secciones, con las preguntas que debes contestar y las fórmulas de ventas y punto de equilibrio."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo hacer un plan de negocio para cafetería', secciones.map(({ name, text }) => ({ name, text }))), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>Plantilla de plan de negocio para tu cafetería</h1>
+    <p class="lead">Un plan de negocio no es un trámite para el banco: es la forma de descubrir en papel los problemas que te costarían caro con el local abierto. Esta plantilla tiene 12 secciones, cada una con las preguntas que tienes que poder contestar.</p>
+    <p class="no-print"><button type="button" class="btn sec mini" id="imprimir">Imprimir la plantilla</button></p>
+
+    <h2>Antes de empezar</h2>
+    <ul>
+      <li><b>Usa tus números, no promedios.</b> Los precios de renta, café y equipo cambian mucho por país y por ciudad. Pide cotizaciones y cuenta tú mismo.</li>
+      <li><b>Escribe el resumen al final.</b> Es lo primero que se lee, pero se escribe cuando ya tienes todo lo demás.</li>
+      <li><b>Sé pesimista con las ventas y realista con los gastos.</b> Es mejor llevarte una buena sorpresa.</li>
+    </ul>
+
+    <h2>Las 12 secciones</h2>
+    {secciones.map((s, i) => (
+      <section class="sec-plan">
+        <h3>{i + 1}. {s.name}</h3>
+        <p>{s.text}</p>
+        <ul class="preg">{s.qs.map((q) => <li>{q}</li>)}</ul>
+      </section>
+    ))}
+
+    <h2>Las cuentas, con un ejemplo</h2>
+    <p>Ejemplo de la cuenta en «tu moneda», para que veas cómo se usan las fórmulas. No son cifras reales de ningún mercado: cámbialas por las tuyas.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Concepto</th><th>Cuenta de ejemplo</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Clientes al día</td><td>dato que tú estimas</td><td>80</td></tr>
+        <tr><td>Ticket promedio</td><td>dato que tú estimas</td><td>70</td></tr>
+        <tr><td>Días abiertos al mes</td><td>dato</td><td>26</td></tr>
+        <tr><td>Ventas del mes</td><td>80 × 70 × 26</td><td>145,600</td></tr>
+        <tr><td>Costo de lo vendido (si es un tercio de la venta)</td><td>145,600 ÷ 3</td><td>48,533</td></tr>
+        <tr><td>Margen del mes</td><td>145,600 − 48,533</td><td>97,067</td></tr>
+        <tr><td>Gastos fijos del mes</td><td>dato (renta, sueldos, servicios)</td><td>85,000</td></tr>
+        <tr><td>Ganancia del mes</td><td>97,067 − 85,000</td><td>12,067</td></tr>
+        <tr><td>Margen por venta</td><td>70 − (70 ÷ 3)</td><td>46.67</td></tr>
+        <tr><td>Punto de equilibrio</td><td>85,000 ÷ 46.67 ÷ 26</td><td>unos 70 clientes al día</td></tr>
+      </tbody>
+    </table></div>
+    <p>En el ejemplo, con 70 clientes al día cubres los gastos y con 80 ganas. Fíjate en lo delgado de esa diferencia: por eso un cliente que vuelve más seguido cambia tus números. Saca tu costo real con la <a href="/costo-por-taza/">calculadora de costo por taza</a>.</p>
+
+    <h2>Errores comunes en el plan de una cafetería</h2>
+    <ul>
+      <li><b>Olvidar el colchón.</b> Los primeros meses casi nunca se vende lo esperado. Ten dinero para cubrir varios meses de gastos fijos.</li>
+      <li><b>Calcular ventas con el día más lleno.</b> Usa un día normal, y prueba qué pasa si vendes la mitad.</li>
+      <li><b>Contar solo el café.</b> El vaso, la tapa, la leche y la mano de obra también son costo por taza.</li>
+      <li><b>No poner tu sueldo.</b> Si trabajas en la barra, tu tiempo es un gasto fijo, aunque al principio no te lo pagues.</li>
+      <li><b>Dejar fuera a los clientes que vuelven.</b> Un plan solo con clientes nuevos obliga a gastar en atraer gente todo el tiempo. Lee <a href="/que-tus-clientes-vuelvan/">cómo hacer que tus clientes vuelvan</a>.</li>
+    </ul>
+
+    <h2>Qué sigue</h2>
+    <p>Con el plan listo, sigue los pasos de <a href="/como-poner-una-cafeteria/">cómo poner una cafetería</a> y arma tu lista con la guía de <a href="/equipo-para-cafeteria/">equipo para cafetería</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+  <Sigue path={path} />
+</Base>
+
+<style is:global>
+.sec-plan{background:var(--crema2);border-radius:var(--r);padding:4px 18px 8px;margin:0 0 14px;border-left:5px solid var(--terra)}
+.sec-plan h3{margin-top:.8em}
+.preg li::marker{content:'☐  '}
+@media print{.sigue{display:none}.sec-plan{break-inside:avoid}}
+</style>
+<script>
+document.getElementById('imprimir')?.addEventListener('click', () => window.print());
+</script>

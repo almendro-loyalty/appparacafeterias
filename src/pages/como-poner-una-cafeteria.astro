@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/como-poner-una-cafeteria/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Cómo poner una cafetería', path }];
+const pasos = [
+  { name: 'Define tu concepto y tu cliente', text: 'Decide qué tipo de cafetería vas a abrir (de barrio, para llevar, de especialidad, con comida) y para quién: quién entra, a qué hora y qué busca.' },
+  { name: 'Haz tus números', text: 'Calcula el costo por taza, estima cuántas tazas necesitas vender al día para cubrir tus gastos fijos y lista la inversión inicial con cotizaciones reales.' },
+  { name: 'Elige la ubicación', text: 'Observa el flujo de gente a distintas horas, revisa la competencia cercana y lee el contrato de renta con calma antes de firmar.' },
+  { name: 'Resuelve los trámites', text: 'Pregunta en tu municipio y en la autoridad sanitaria qué licencias, permisos y registros pide una cafetería en tu ciudad, y cuánto tardan.' },
+  { name: 'Arma el local y compra el equipo', text: 'Distribuye la barra según el recorrido del pedido, compra el equipo con cotizaciones comparadas y confirma instalaciones de agua, luz y desagüe.' },
+  { name: 'Elige proveedores', text: 'Prueba muestras de café, leche y pan; compara al menos tres proveedores por insumo y acuerda días de entrega.' },
+  { name: 'Diseña tu menú y tus precios', text: 'Arma un menú corto, calcula el costo de cada bebida y fija precios que dejen margen para tus gastos fijos.' },
+  { name: 'Contrata y capacita', text: 'Define cuántas personas necesitas por turno, escribe las recetas y practica antes de abrir.' },
+  { name: 'Ponle nombre y marca', text: 'Elige un nombre fácil de decir y de buscar, y aplícalo al letrero, los vasos, el menú y tus redes.' },
+  { name: 'Abre en suave y aprende', text: 'Haz una apertura suave con amigos y vecinos, corrige lo que falle y luego abre al público.' },
+  { name: 'Haz que vuelvan', text: 'Desde el primer día, aprende los nombres de tus clientes y dales una razón para regresar, como una tarjeta de sellos.' },
+];
+const faq = [
+  { q: '¿Cuánto cuesta poner una cafetería?', a: 'Depende de tu país, tu ciudad, el tamaño del local y el equipo. No hay una cifra que sirva para todos: lista lo que necesitas, pide al menos tres cotizaciones por cada cosa y suma. Agrega un colchón para los primeros meses de gastos fijos.' },
+  { q: '¿Qué permisos necesito para abrir una cafetería?', a: 'Cambian por país y municipio. Lo normal es que te pidan una licencia de funcionamiento, un permiso sanitario y el registro fiscal del negocio. Pregunta directamente en tu municipio y en la autoridad sanitaria de tu ciudad.' },
+  { q: '¿Puedo empezar con un carrito o un puesto?', a: 'Sí. Un carrito o un puesto pide menos inversión y te deja probar tu concepto y tu ubicación antes de rentar un local. Revisa el equipo para carrito en nuestra guía de equipo para cafetería.' },
+];
+---
+<Base
+  title="Cómo poner una cafetería: guía paso a paso"
+  description="Cómo poner una cafetería en 11 pasos: concepto, números, ubicación, trámites, equipo, proveedores, menú, personal, nombre, apertura y clientes que vuelven."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo poner una cafetería', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>Cómo poner una cafetería, paso a paso</h1>
+    <p class="lead">Abrir una cafetería se ve sencillo desde la barra: café, leche, un local bonito. Desde adentro son decenas de decisiones que conviene tomar en orden. Esta guía te lleva por los 11 pasos, del concepto al cliente que regresa.</p>
+
+    <nav aria-label="Pasos" class="caja-pasos">
+      <ol>{pasos.map((p, i) => <li><a href={`#paso-${i + 1}`}>{p.name}</a></li>)}</ol>
+    </nav>
+
+    <h2 id="paso-1">1. Define tu concepto y tu cliente</h2>
+    <p>Antes de buscar local, escribe en una hoja qué cafetería quieres y para quién. No es lo mismo una cafetería de paso junto a una parada de autobús que una cafetería de especialidad donde la gente se sienta a trabajar, ni un carrito en una feria que una cafetería con desayunos.</p>
+    <p>Contesta tres preguntas: ¿quién es tu cliente principal (oficinistas, estudiantes, familias, vecinos)? ¿A qué hora te visita? ¿Qué busca: rapidez, un lugar para quedarse, o un café que no encuentra en otro lado? Todo lo demás (ubicación, menú, equipo, decoración) sale de estas respuestas. Si te atrae el café de origen, lee primero qué implica una <a href="/cafeteria-de-especialidad/">cafetería de especialidad</a>.</p>
+
+    <h2 id="paso-2">2. Haz tus números</h2>
+    <p>La mayoría de las cafeterías que cierran no fallan por el café, sino por los números. Antes de gastar, necesitas tres cuentas:</p>
+    <ul>
+      <li><b>Costo por taza:</b> cuánto te cuesta preparar cada bebida. Sácalo con la <a href="/costo-por-taza/">calculadora de costo por taza</a>.</li>
+      <li><b>Gastos fijos del mes:</b> renta, sueldos, luz, agua, gas, internet, contabilidad, permisos.</li>
+      <li><b>Punto de equilibrio:</b> gastos fijos ÷ margen promedio por venta = ventas al mes que necesitas para no perder. Divídelo entre los días que abres para saber cuántas ventas al día necesitas.</li>
+    </ul>
+    <p>Para la inversión inicial, haz una lista de todo (equipo, remodelación, mobiliario, primer inventario, depósito de la renta, trámites) y pide cotizaciones reales. Todo esto va en tu <a href="/plan-de-negocio-cafeteria/">plan de negocio</a>.</p>
+
+    <h2 id="paso-3">3. Elige la ubicación</h2>
+    <p>La ubicación decide buena parte de tus ventas. Antes de firmar:</p>
+    <ul>
+      <li>Párate frente al local a distintas horas y cuenta cuánta gente pasa y hacia dónde va.</li>
+      <li>Fíjate si el paso es de gente con prisa (bueno para café para llevar) o de gente que pasea (bueno para quedarse).</li>
+      <li>Revisa qué cafeterías hay cerca, qué venden y a qué hora se llenan.</li>
+      <li>Confirma que el local tiene la instalación de agua, desagüe y luz que necesita tu equipo, o cuánto cuesta adaptarla.</li>
+      <li>Lee el contrato con calma: plazo, aumentos, quién paga las reparaciones, y si el uso de suelo permite venta de alimentos.</li>
+    </ul>
+
+    <h2 id="paso-4">4. Resuelve los trámites</h2>
+    <p>Cada país y cada municipio tiene sus reglas, así que aquí no te daremos una lista que no aplique a tu ciudad. Lo que casi siempre vas a necesitar es: registro fiscal del negocio, licencia o permiso de funcionamiento del municipio y permiso o aviso sanitario para manejo de alimentos. Si vas a poner un letrero o mesas en la banqueta, puede que también necesites un permiso aparte.</p>
+    <p>Ve en persona a tu municipio y a la autoridad sanitaria, pide la lista de requisitos por escrito y pregunta cuánto tarda cada trámite. Empieza pronto: algunos permisos tardan semanas y sin ellos no puedes abrir.</p>
+
+    <h2 id="paso-5">5. Arma el local y compra el equipo</h2>
+    <p>Dibuja el recorrido del pedido: el cliente entra, ve el menú, pide, paga, espera y recoge. La barra debe seguir ese mismo orden para que nadie se cruce. Pon la máquina de espresso y el molino juntos, la leche cerca, y el lavado donde no estorbe.</p>
+    <p>Para el equipo, sigue la <a href="/equipo-para-cafeteria/">lista de equipo para cafetería</a> según tu tamaño. Pide al menos tres cotizaciones de cada equipo grande, pregunta por garantía y servicio técnico en tu ciudad, y confirma voltaje y conexiones antes de comprar.</p>
+
+    <h2 id="paso-6">6. Elige proveedores</h2>
+    <p>Tus proveedores principales serán el café, la leche, el pan o la comida, y los desechables. Para cada uno, pide muestras, compara al menos tres opciones con la misma cantidad y calidad, y pregunta por días de entrega, pedidos mínimos y formas de pago. En el café, la fecha de tueste importa tanto como el precio.</p>
+
+    <h2 id="paso-7">7. Diseña tu menú y tus precios</h2>
+    <p>Empieza corto: es mejor hacer pocas bebidas muy bien que muchas a medias. Calcula el costo de cada una, fija precios que dejen margen y revisa que el ticket promedio alcance para tu punto de equilibrio. Cuando tengas la lista, arma la hoja con el <a href="/menu-de-cafeteria/">armador de menú de cafetería</a>.</p>
+
+    <h2 id="paso-8">8. Contrata y capacita</h2>
+    <p>Calcula cuántas personas necesitas por turno según tus horas pico. Escribe las recetas con cantidades exactas, haz una ficha de apertura y cierre (qué se limpia, qué se revisa, qué se apaga) y practica con tu equipo antes de abrir. Si quieres servir café de especialidad, pide a tu tostador que capacite a tu equipo.</p>
+
+    <h2 id="paso-9">9. Ponle nombre y marca</h2>
+    <p>El nombre tiene que decirse fácil, buscarse fácil y caber en un vaso. Saca ideas con el <a href="/nombres-para-cafeteria/">generador de nombres para cafetería</a>, revisa que nadie cerca lo use y consulta el registro de marca en tu país. Después aplica el nombre en el letrero, los vasos, el menú y tus redes, con los mismos colores siempre.</p>
+
+    <h2 id="paso-10">10. Abre en suave y aprende</h2>
+    <p>Antes de la apertura oficial, abre unos días solo para amigos, familia y vecinos. Te servirá para ver dónde se atora la barra, qué bebidas tardan y qué preguntas hacen los clientes. Corrige y después abre al público. Las primeras semanas, anota cada día cuántas ventas tuviste y a qué hora, para ajustar turnos y compras.</p>
+
+    <h2 id="paso-11">11. Haz que vuelvan</h2>
+    <p>Una cafetería vive de los clientes que regresan: el que pasa cada mañana por su americano vale mucho más que el que entra una vez. Desde el primer día, aprende nombres y bebidas, sé constante en el sabor y dale a tu cliente una razón para volver, como una tarjeta de sellos. Te contamos cómo hacerlo en la guía de <a href="/que-tus-clientes-vuelvan/">que tus clientes vuelvan</a>.</p>
+
+    <h2>Lista rápida antes de firmar la renta</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Revisa</th><th>¿Listo?</th></tr></thead>
+      <tbody>
+        <tr><td>Concepto y cliente escritos en una hoja</td><td>☐</td></tr>
+        <tr><td>Costo por taza de tus bebidas principales</td><td>☐</td></tr>
+        <tr><td>Gastos fijos del mes y punto de equilibrio</td><td>☐</td></tr>
+        <tr><td>Cotizaciones de equipo y remodelación</td><td>☐</td></tr>
+        <tr><td>Uso de suelo y requisitos del municipio confirmados</td><td>☐</td></tr>
+        <tr><td>Instalaciones de agua, desagüe y luz revisadas</td><td>☐</td></tr>
+        <tr><td>Dinero para cubrir los primeros meses de gastos fijos</td><td>☐</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+  <Sigue path={path} />
+</Base>
+
+<style is:global>
+.caja-pasos{background:var(--crema2);border-radius:var(--r);padding:12px 18px;margin:0 0 10px}
+.caja-pasos ol{margin:0;padding-left:1.3em}
+.caja-pasos li{margin:0}
+.caja-pasos a{display:inline-block;padding:5px 0}
+</style>

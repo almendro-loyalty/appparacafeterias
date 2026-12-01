@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/que-tus-clientes-vuelvan/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Que tus clientes vuelvan', path }];
+const faq = [
+  { q: '¿Cuántos sellos le pongo a la tarjeta de una cafetería?', a: 'Piensa en cada cuánto viene tu cliente. Si viene casi diario, una tarjeta de 10 sellos se llena en unas dos semanas y el premio llega pronto. Si viene una vez por semana, conviene una tarjeta más corta, de 6 u 8 sellos.' },
+  { q: '¿Qué premio doy en mi cafetería?', a: 'Una bebida gratis es el premio más claro. Calcula con la calculadora de costo por taza cuánto te cuesta de verdad: el premio te cuesta tu costo, no tu precio de venta.' },
+  { q: '¿Funciona igual en un carrito de café?', a: 'Sí. En un carrito el cliente frecuente es todavía más importante, porque no tienes un local que lo atraiga por sí solo.' },
+];
+---
+<Base
+  title="Fidelizar clientes en tu cafetería: que vuelvan"
+  description="Cómo hacer que los clientes de tu cafetería vuelvan: conocer a tus regulares, ser constante, una tarjeta de sellos bien pensada, cumpleaños y mensajes."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+  sticky
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>Que tus clientes vuelvan: la guía para tu cafetería</h1>
+    <p class="lead">Una cafetería no vive del que entra una vez, sino del que vuelve mañana, y pasado, y el lunes. Esta guía es para convertir al cliente de paso en cliente de todos los días, con cosas que puedes empezar esta semana.</p>
+
+    <h2>Por qué el cliente que vuelve vale tanto</h2>
+    <p>El café es una compra de costumbre. Quien toma café en la mañana lo toma casi todos los días, y casi siempre en el mismo camino. Si tu cafetería se vuelve parte de esa costumbre, ese cliente te compra decenas de veces al año sin que gastes más en atraerlo.</p>
+    <p>Haz la cuenta con tus números: en la <a href="/costo-por-taza/">calculadora de costo por taza</a> ves cuánto margen te deja cada bebida y cuánto te deja un cliente que vuelve una vez más a la semana. Ese número es lo que vale el trabajo de esta guía.</p>
+
+    <h2>1. Conoce a tus regulares por su nombre</h2>
+    <p>Lo más poderoso que tiene una cafetería de barrio no cuesta nada: saber cómo se llama tu cliente y qué toma. «¿Lo de siempre, Mariana?» hace que alguien cruce la calle para ir contigo y no con la cadena de enfrente.</p>
+    <ul>
+      <li>Escribe el nombre en el vaso, aunque sea para tomar ahí. Te ayuda a aprenderlo.</li>
+      <li>Ten una libreta detrás de la barra con nombres y bebidas de tus regulares, para que todo tu equipo los conozca.</li>
+      <li>Cuando un regular falta varios días, pregúntale cómo está cuando regrese. Se nota que lo extrañaste.</li>
+    </ul>
+
+    <h2>2. Que el café sepa igual cada día</h2>
+    <p>El cliente de costumbre vuelve porque sabe lo que va a recibir. Si un día su capuchino sale perfecto y otro aguado, deja de confiar. La constancia se construye con recetas pesadas, la misma leche, la misma temperatura y fichas pegadas en la barra que todo tu equipo sigue. Si quieres llevarlo más lejos, revisa cómo trabaja una <a href="/cafeteria-de-especialidad/">cafetería de especialidad</a>.</p>
+
+    <h2>3. Haz rápida la mañana</h2>
+    <p>En la mañana tu cliente tiene prisa. Si la fila tarda, al tercer día prueba otro lugar. Algunas ideas:</p>
+    <ul>
+      <li>Ten listo lo que más se pide antes de la hora pico: leche fría a la mano, vasos armados, pan en la vitrina.</li>
+      <li>Un menú corto y claro ayuda a decidir rápido. Ármalo con el <a href="/menu-de-cafeteria/">armador de menú</a>.</li>
+      <li>Si un regular siempre pide lo mismo, empieza a prepararlo cuando lo veas entrar.</li>
+    </ul>
+
+    <h2>4. Dale una razón para volver: la tarjeta de sellos</h2>
+    <p>La tarjeta de sellos es el programa de lealtad más fácil de entender: cada visita, un sello; al llenarla, un premio. Funciona en cafetería porque la compra se repite seguido y el premio, una bebida, se entiende sin explicación.</p>
+    <h3>Cuántos sellos</h3>
+    <p>Depende de cada cuánto viene tu cliente. La idea es que el premio llegue antes de que se aburra:</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Si tu cliente viene…</th><th>Sellos</th><th>Se llena en (cuenta de ejemplo)</th></tr></thead>
+      <tbody>
+        <tr><td>Casi todos los días</td><td>10</td><td>unas 2 semanas (10 visitas ÷ 5 por semana)</td></tr>
+        <tr><td>2 o 3 veces por semana</td><td>8</td><td>unas 3 a 4 semanas</td></tr>
+        <tr><td>Una vez por semana</td><td>6</td><td>unas 6 semanas</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Qué premio</h3>
+    <p>Una bebida gratis, la que el cliente elija, es lo más claro. Recuerda que el premio te cuesta tu <a href="/costo-por-taza/">costo por taza</a>, no tu precio de venta. Evita premios con letra chica («solo americano chico, de lunes a miércoles»): se sienten como trampa.</p>
+    <h3>Las reglas, en una línea</h3>
+    <p>Un sello por visita con compra, el premio cuando se llena y nada más. Escríbelo en la misma tarjeta. Cuanto más simple, más gente la usa.</p>
+  </article>
+
+  <Transicion campaign="transicion" titulo="¿Tarjeta de papel o en el celular?" id="transicion" />
+
+  <article class="prosa">
+    <h2>5. Cumpleaños y fechas que se recuerdan</h2>
+    <p>Un detalle el día del cumpleaños (una bebida, un pan con vela) se recuerda más que cualquier descuento. Pide la fecha cuando el cliente ya te conoce, no el primer día, y anótala. También funcionan las fechas propias de tu cafetería: el aniversario del local, el día que llega un café nuevo, la primera bebida fría de la temporada de calor.</p>
+
+    <h2>6. Escríbele para que regrese</h2>
+    <p>Si un cliente que venía seguido deja de venir, un mensaje a tiempo puede traerlo de vuelta: «Te extrañamos, tu siguiente café va por nuestra cuenta». Para eso necesitas una forma de contactarlo que él haya aceptado, y saber quién dejó de venir. Con la tarjeta de papel no tienes ninguna de las dos cosas; con una tarjeta digital, sí.</p>
+    <p>No abuses: un mensaje útil de vez en cuando (un café nuevo, el premio a punto de llenarse) se agradece; uno diario se ignora.</p>
+
+    <h2>7. Convierte a tus regulares en tu publicidad</h2>
+    <p>Tus clientes frecuentes son los que mejor hablan de ti. Pídeles, sin presionar, que te dejen una reseña en tu perfil de mapas o que compartan una foto. Responde cada reseña con su nombre, buena o mala. Y cuando un regular traiga a alguien nuevo, trátalos a los dos como a viejos conocidos.</p>
+
+    <h2>8. Mide si está funcionando</h2>
+    <p>No necesitas un sistema complicado para saber si tus clientes vuelven más. Cada mes, revisa:</p>
+    <ul>
+      <li>¿Cuántas tarjetas se llenaron este mes?</li>
+      <li>¿Cuántas caras conocidas viste en la semana, comparado con el mes pasado?</li>
+      <li>¿Subió tu número de ventas en las horas de clientes de costumbre (la mañana, el regreso de la tarde)?</li>
+    </ul>
+    <p>Si las tarjetas no se llenan, revisa si pediste demasiados sellos o si el premio no entusiasma. Si se llenan pero no ves más visitas, quizá el problema está en la constancia o en la fila de la mañana.</p>
+
+    <h2>Lista para empezar esta semana</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Acción</th><th>¿Hecho?</th></tr></thead>
+      <tbody>
+        <tr><td>Libreta de regulares detrás de la barra</td><td>☐</td></tr>
+        <tr><td>Recetas pesadas y pegadas en la barra</td><td>☐</td></tr>
+        <tr><td>Tarjeta de sellos con número de sellos y premio decididos</td><td>☐</td></tr>
+        <tr><td>Forma de saber quién dejó de venir</td><td>☐</td></tr>
+        <tr><td>Respuesta a todas las reseñas del mes</td><td>☐</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Almendro campaign="transicion" ampliada />
+  <Sigue path={path} />
+</Base>

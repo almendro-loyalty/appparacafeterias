@@ -1,0 +1,20 @@
+{
+  "name": "appparacafeterias",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource/dm-serif-display": "^5.2.0",
+    "@fontsource/nunito-sans": "^5.2.0",
+    "astro": "^7.4.13"
+  },
+  "type": "module"
+}

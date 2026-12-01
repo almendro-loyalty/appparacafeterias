@@ -1,0 +1,14 @@
+---
+import { GUIAS, HERRAMIENTAS } from '../data/site';
+interface Props { path: string }
+const { path } = Astro.props;
+const items = [...GUIAS.map((g) => ({ href: g.href, t: g.t })), ...HERRAMIENTAS.map((h) => ({ href: h.href, t: h.t }))].filter((x) => x.href !== path);
+---
+<nav class="sigue" aria-label="Sigue leyendo">
+  <h2>Sigue leyendo</h2>
+  <ul>{items.map((x) => <li><a href={x.href}>{x.t}</a></li>)}</ul>
+</nav>
+<style is:global>
+.sigue{max-width:740px;border-top:2px solid var(--cafe);margin-top:40px;padding-top:4px}
+.sigue ul{columns:2 240px;padding-left:1.1em}
+</style>

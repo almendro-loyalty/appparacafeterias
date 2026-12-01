@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/cafeteria-de-especialidad/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Cafetería de especialidad', path }];
+const faq = [
+  { q: '¿Qué diferencia hay entre una cafetería normal y una de especialidad?', a: 'La de especialidad compra café de calidad alta y con origen conocido, lo muele al momento, prepara con recetas pesadas y le cuenta al cliente de dónde viene cada grano. Una cafetería tradicional se enfoca más en la rapidez y en un sabor siempre igual.' },
+  { q: '¿Necesito ser barista certificado para abrir una cafetería de especialidad?', a: 'No es un requisito para abrir, pero sí necesitas a alguien en la barra que sepa ajustar la molienda, calibrar recetas y explicar el café. Puedes capacitarte con tu tostador o en cursos de barismo de tu ciudad.' },
+  { q: '¿Es más caro abrir una cafetería de especialidad?', a: 'Suele pedir mejor molino, báscula en la barra y café de mayor precio por kilo. Pide cotizaciones del equipo y del café antes de decidir, y calcula tu costo por taza con tus números.' },
+];
+---
+<Base
+  title="Cafetería de especialidad: qué es y cómo montar la tuya"
+  description="Qué es una cafetería de especialidad, qué cambia en el grano, la barra y el menú, y qué preguntarle a tu tostador. Guía práctica para dueños."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>La cafetería de especialidad, explicada para dueños</h1>
+    <p class="lead">«De especialidad» se volvió una etiqueta que todos quieren poner en la vitrina. Pero una cafetería de especialidad no es un letrero: es una forma de comprar, preparar y contar el café. Aquí te explicamos qué significa, qué cambia en tu barra y cómo saber si es el camino para tu negocio.</p>
+
+    <h2>Qué es el café de especialidad</h2>
+    <p>El café de especialidad es café de calidad alta que se puede rastrear: sabes de qué país, región y muchas veces de qué finca viene, qué variedad de planta es y cómo se procesó después de la cosecha. Para clasificarlo, catadores entrenados prueban muestras y las califican en una escala de 100 puntos; el que pasa de 80 puntos se considera de especialidad.</p>
+    <p>Para ti, como dueño, lo importante es lo que esa definición trae consigo: el grano llega con información, tiene sabores propios (frutales, achocolatados, florales, según el origen) y se echa a perder si lo tratas como café comercial. Comprar buen grano es solo la mitad; la otra mitad pasa en tu barra.</p>
+
+    <h2>Lo que cambia en tu cafetería</h2>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Tema</th><th>Cafetería tradicional</th><th>Cafetería de especialidad</th></tr></thead>
+        <tbody>
+          <tr><td>Origen del café</td><td>Mezcla de la casa, origen general.</td><td>Origen, región, variedad y proceso a la vista.</td></tr>
+          <tr><td>Tueste</td><td>Tueste oscuro y parejo para que siempre sepa igual.</td><td>Tueste pensado para cada grano; fecha de tueste en la bolsa.</td></tr>
+          <tr><td>Molienda</td><td>A veces se compra molido o se muele por adelantado.</td><td>Se muele al momento de preparar cada bebida.</td></tr>
+          <tr><td>Recetas</td><td>A ojo o con medida de cuchara.</td><td>Pesadas: gramos de café, gramos de agua y tiempo.</td></tr>
+          <tr><td>Métodos</td><td>Espresso y café de goteo.</td><td>Espresso más métodos manuales: filtro cónico, prensa francesa, sifón, extracción en frío.</td></tr>
+          <tr><td>Menú</td><td>Nombres de bebidas.</td><td>Bebidas más el origen del día y notas de sabor.</td></tr>
+          <tr><td>Conversación con el cliente</td><td>Rápida, de pedido.</td><td>El barista recomienda y cuenta de dónde viene el café.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>El grano: de la finca a tu tolva</h2>
+    <p>El café pasa por tres manos antes de llegar a tu barra: el productor que lo cultiva y lo procesa, el importador o exportador que lo mueve, y el tostador que le da el sabor final. Muchas cafeterías de especialidad compran a un tostador local; otras tuestan ellas mismas cuando ya tienen volumen y experiencia.</p>
+    <p>El proceso después de la cosecha cambia mucho el sabor. Vale la pena que conozcas los tres más comunes para poder explicarlos:</p>
+    <ul>
+      <li><b>Lavado:</b> se quita la pulpa de la cereza antes de secar el grano. Suele dar tazas limpias y con acidez marcada.</li>
+      <li><b>Natural:</b> la cereza se seca entera, con la pulpa. Suele dar tazas más dulces y frutales.</li>
+      <li><b>Honey o enmielado:</b> se quita la piel pero se deja parte del mucílago al secar. Queda en medio de los dos anteriores.</li>
+    </ul>
+
+    <h2>Qué preguntarle a tu tostador</h2>
+    <p>Elegir tostador es la decisión más importante de una cafetería de especialidad. Antes de firmar, pide muestras de varios y pregúntales:</p>
+    <ol>
+      <li>¿De qué origen, región y finca viene cada café, y qué proceso tiene?</li>
+      <li>¿Con qué frecuencia tuestan y cuánto tarda en llegarme desde el tueste?</li>
+      <li>¿La bolsa trae fecha de tueste? (La fecha de caducidad sola no te dice cuándo se tostó.)</li>
+      <li>¿Me ayudan a calibrar las recetas en mi máquina y capacitan a mi equipo?</li>
+      <li>¿Cuál es el pedido mínimo y cada cuánto puedo pedir?</li>
+      <li>¿Qué pasa si un lote se acaba? ¿Me lo dicen con tiempo y me proponen un reemplazo parecido?</li>
+      <li>¿Cómo cambia el precio por kilo según el volumen que compre?</li>
+    </ol>
+    <p>Prueba las muestras en tu propia máquina, con tu agua y tu leche. Un café que sabe increíble en el laboratorio del tostador puede necesitar ajustes en tu barra.</p>
+
+    <h2>La barra de especialidad</h2>
+    <p>No necesitas el equipo más caro para servir buen café de especialidad, pero sí necesitas control. Lo básico es:</p>
+    <ul>
+      <li><b>Un molino de buena calidad</b> para espresso, y si ofreces métodos manuales, otro para filtrados. El molino influye en la taza tanto como la máquina.</li>
+      <li><b>Báscula con cronómetro</b> en la barra, para pesar la dosis y la bebida.</li>
+      <li><b>Agua filtrada</b>: el café es casi todo agua; si el agua sabe mal, el café también.</li>
+      <li><b>Métodos manuales</b> si quieres ofrecer filtrados: filtro cónico, prensa francesa o el que tu equipo domine mejor.</li>
+    </ul>
+    <p>Encuentras la lista completa por tamaño de negocio en la guía de <a href="/equipo-para-cafeteria/">equipo para cafetería</a>.</p>
+
+    <h2>Recetas: el idioma de la especialidad</h2>
+    <p>En especialidad, una receta se escribe en números: gramos de café molido, gramos de bebida que salen y segundos de extracción. Esto permite que dos baristas distintos sirvan la misma taza, y que puedas ajustar cuando cambia el grano.</p>
+    <p>Tu tostador te dará una receta de partida para cada café. A partir de ahí, se ajusta probando: si la taza sabe agria o aguada, suele faltar extracción (molienda más fina o más tiempo); si sabe amarga o seca, suele sobrar (molienda más gruesa o menos tiempo). Anota cada receta en una ficha pegada a la barra y cámbiala cuando cambies de lote.</p>
+    <p>Las recetas pesadas también ordenan tus números: si sabes exactamente cuántos gramos lleva cada bebida, puedes calcular el <a href="/costo-por-taza/">costo por taza</a> sin adivinar.</p>
+
+    <h2>El menú de una cafetería de especialidad</h2>
+    <p>Un menú de especialidad tiene dos partes. La parte fija son las bebidas de siempre: espresso, americano, capuchino, latte, cortado. La parte que cambia es el café del día o de la semana: su origen, su proceso y dos o tres notas de sabor en palabras sencillas («chocolate, nuez», «frutos rojos»).</p>
+    <p>Evita llenar el menú de términos técnicos. El cliente que sabe va a preguntar; el que no sabe necesita una puerta de entrada amable, como «¿te gusta más dulce o más ácido?». Arma la parte fija con el <a href="/menu-de-cafeteria/">armador de menú</a> y deja un pizarrón al lado para el origen del día.</p>
+
+    <h2>Cómo se lo cuentas a tu cliente</h2>
+    <p>Lo que hace volver a un cliente de especialidad no es solo el sabor: es sentir que aprende algo y que su barista lo conoce. Algunas ideas que no cuestan casi nada:</p>
+    <ul>
+      <li>Ofrece una prueba pequeña del café nuevo cuando llega un lote distinto.</li>
+      <li>Pon junto a la caja una tarjeta con el origen del día: país, región, proceso y notas.</li>
+      <li>Organiza una cata sencilla para tus clientes frecuentes cuando cambias de origen.</li>
+      <li>Aprende la bebida de tus regulares y pregúntales qué les pareció el café nuevo.</li>
+    </ul>
+    <p>Tus clientes frecuentes son los que más aprecian estos detalles. Lee más ideas en <a href="/que-tus-clientes-vuelvan/">cómo hacer que tus clientes vuelvan</a>.</p>
+
+    <h2>¿Es para ti? Preguntas antes de decidir</h2>
+    <ul>
+      <li>¿Tu cliente está dispuesto a pagar más por una taza con origen? Observa qué se vende en tu zona y pregunta a tus clientes actuales.</li>
+      <li>¿Tienes tiempo para capacitarte y capacitar a tu equipo? La especialidad sin técnica es café caro mal preparado.</li>
+      <li>¿Tu flujo de clientes permite preparar métodos manuales? Si en la hora pico vendes muchas bebidas por minuto, quizá te convenga especialidad solo en espresso y dejar los filtrados para horas tranquilas.</li>
+      <li>¿Hay un tostador de confianza cerca? Sin un buen proveedor, mantener la calidad es muy difícil.</li>
+    </ul>
+    <p>Si las respuestas te dicen que sí, lleva la idea a tu <a href="/plan-de-negocio-cafeteria/">plan de negocio</a> y revisa los pasos de <a href="/como-poner-una-cafeteria/">cómo poner una cafetería</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+  <Sigue path={path} />
+</Base>
