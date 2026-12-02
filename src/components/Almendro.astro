@@ -1,8 +1,8 @@
 ---
 import { almendroUrl } from '../data/site';
-interface Props { campaign: string; ampliada?: boolean }
-const { campaign, ampliada = false } = Astro.props;
-const href = almendroUrl(campaign);
+interface Props { ampliada?: boolean }
+const { ampliada = false } = Astro.props;
+const href = almendroUrl('bloque', Astro.url.pathname);
 ---
 <section class="alm" id="almendro" aria-labelledby="alm-h">
   <h2 id="alm-h">La mejor tarjeta de lealtad digital: Almendro</h2>

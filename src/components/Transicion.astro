@@ -1,7 +1,7 @@
 ---
 import { almendroUrl } from '../data/site';
-interface Props { campaign: string; titulo: string; id?: string; oculto?: boolean }
-const { campaign, titulo, id = 'transicion', oculto = false } = Astro.props;
+interface Props { titulo: string; id?: string; oculto?: boolean }
+const { titulo, id = 'transicion', oculto = false } = Astro.props;
 ---
 <section class="trans" id={id} aria-labelledby={`${id}-h`} hidden={oculto}>
   <slot name="dato" />
@@ -20,6 +20,6 @@ const { campaign, titulo, id = 'transicion', oculto = false } = Astro.props;
     <li>Le mandas una notificación cuando quieres que vuelva.</li>
   </ul>
   <slot name="chip" />
-  <a class="btn grande" href={almendroUrl(campaign)} rel="sponsored noopener">Crea tu tarjeta digital · 7 días gratis →</a>
+  <a class="btn grande" href={almendroUrl('transicion', Astro.url.pathname)} rel="sponsored noopener">Crea tu tarjeta digital · 7 días gratis →</a>
   <p class="nota">Menos de $1 al día. Sin tarjeta de crédito.</p>
 </section>

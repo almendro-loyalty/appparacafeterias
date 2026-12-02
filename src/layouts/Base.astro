@@ -46,6 +46,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [websiteLd, orgLd, .
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+{sticky && <noscript><style>.has-sticky .sticky{transform:none;opacity:1;visibility:visible}</style></noscript>}
 </head>
 <body class={sticky ? 'has-sticky' : ''}>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -67,7 +68,20 @@ const graph = { '@context': 'https://schema.org', '@graph': [websiteLd, orgLd, .
   <p>Taza Llena · Nombres, menú y números para tu cafetería.</p>
 </footer>
 {sticky && (
-  <a class="sticky" href={almendroUrl('barra')} rel="sponsored noopener">Tu tarjeta en el celular · Prueba Almendro →</a>
+  <a class="sticky" href={almendroUrl('barra', path)} rel="sponsored noopener">Tu tarjeta en el celular · Prueba Almendro →</a>
+)}
+{sticky && (
+  <script>
+    // Barra (D2): oculta al cargar; aparece con el primer resultado de la herramienta o al pasar el 50 % del scroll.
+    const bar = document.querySelector('.sticky');
+    if (bar) {
+      const show = () => { bar.classList.add('on'); removeEventListener('scroll', onScroll); };
+      const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; if (h > 0 && scrollY / h >= 0.5) show(); };
+      addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('alm:resultado', show, { once: true });
+      onScroll();
+    }
+  </script>
 )}
 </body>
 </html>

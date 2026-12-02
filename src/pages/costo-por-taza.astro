@@ -61,7 +61,7 @@ const campos = [
     </div>
   </section>
 
-  <Transicion campaign="costo-por-taza" titulo="Para que ese cliente vuelva, dale una razón" id="transicion" oculto>
+  <Transicion titulo="Para que ese cliente vuelva, dale una razón" id="transicion" oculto>
     <p slot="dato" class="dato" id="t-dato"></p>
     <Fragment slot="chip">
       <p class="aim">Usa estos datos en el registro:</p>
@@ -151,7 +151,7 @@ function calc(mostrar: boolean) {
     $('#t-dato').innerHTML = '';
     $('#t-dato').append('Cada cliente que vuelve una vez más a la semana te deja ', Object.assign(document.createElement('b'), { textContent: f(margen * 4) }), ` al mes de 4 semanas (${f(margen * 52)} al año) de margen, sin gastar en publicidad.`);
     $('#t-premio').textContent = `Regalar 1 café cada 10 visitas te cuesta ${f(costo)} (tu costo), no ${f(precio)} (tu precio).`;
-    if (mostrar) trans.hidden = false;
+    if (mostrar) { trans.hidden = false; document.dispatchEvent(new CustomEvent('alm:resultado')); }
   } else trans.hidden = true;
 }
 const form = $('#ct') as HTMLFormElement;

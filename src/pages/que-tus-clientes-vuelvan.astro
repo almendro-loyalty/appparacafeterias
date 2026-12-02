@@ -66,7 +66,7 @@ const faq = [
     <p>Un sello por visita con compra, el premio cuando se llena y nada más. Escríbelo en la misma tarjeta. Cuanto más simple, más gente la usa.</p>
   </article>
 
-  <Transicion campaign="transicion" titulo="¿Tarjeta de papel o en el celular?" id="transicion" />
+  <Transicion titulo="¿Tarjeta de papel o en el celular?" id="transicion" />
 
   <article class="prosa">
     <h2>5. Cumpleaños y fechas que se recuerdan</h2>
@@ -104,6 +104,6 @@ const faq = [
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </article>
 
-  <Almendro campaign="transicion" ampliada />
+  <Almendro ampliada />
   <Sigue path={path} />
 </Base>
