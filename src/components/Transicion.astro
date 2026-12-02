@@ -6,19 +6,7 @@ const { titulo, id = 'transicion', oculto = false } = Astro.props;
 <section class="trans" id={id} aria-labelledby={`${id}-h`} hidden={oculto}>
   <slot name="dato" />
   <h2 id={`${id}-h`}>{titulo}</h2>
-  <ul class="malo">
-    <li><b>La tarjeta de papel se pierde:</b> se queda en otra cartera y tu cliente empieza de cero.</li>
-    <li><b>Se daña:</b> se moja, se dobla y el sello se borra.</li>
-    <li><b>Se copia:</b> cualquiera consigue un sello parecido.</li>
-    <li><b>No te deja datos:</b> no sabes quién vuelve ni a quién llamar para que regrese.</li>
-  </ul>
-  <p class="trans-b">La tarjeta digital no tiene esos problemas.</p>
-  <ul class="bueno">
-    <li>Vive en el celular de tu cliente: Apple Wallet o Google Wallet, sin descargar ninguna app.</li>
-    <li>Sellas con un toque.</li>
-    <li>Ves quién vuelve y quién dejó de venir.</li>
-    <li>Le mandas una notificación cuando quieres que vuelva.</li>
-  </ul>
+  <p class="trans-t">Ya sabes cuánto te cuesta cada taza; falta saber cuántas veces vuelve quien la pide, y una tarjeta de lealtad de papel no te lo cuenta. Con Almendro tus clientes vuelven más seguido, y en las tardes flojas les mandas una notificación.</p>
   <slot name="chip" />
   <a class="btn grande" href={almendroUrl('transicion', Astro.url.pathname)} rel="sponsored noopener">Crea tu tarjeta digital · 7 días gratis →</a>
   <p class="nota">Menos de $1 al día. Sin tarjeta de crédito.</p>
