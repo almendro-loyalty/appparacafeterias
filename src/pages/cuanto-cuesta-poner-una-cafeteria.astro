@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Almendro from '../components/Almendro.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+import { RENGLONES, VENTA } from '../data/inversion';
+const path = '/cuanto-cuesta-poner-una-cafeteria/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Cuánto cuesta poner una cafetería', path }];
+const faq = [
+  { q: '¿Por qué la calculadora no trae precios?', a: 'Porque el equipo, la renta y los permisos cambian mucho por país, por ciudad y por año. Un promedio general te daría un número falso. Pide cotizaciones y escribe las tuyas.' },
+  { q: '¿Cuántos meses de reserva pongo?', a: 'Los suficientes para pagar los gastos fijos mientras las ventas crecen. Los primeros meses casi nunca se vende lo esperado; si dudas, pon más y no menos.' },
+  { q: '¿Se guardan mis números?', a: 'No. La calculadora corre en tu navegador y no manda nada a ningún servidor.' },
+];
+---
+<Base
+  title="Cuánto cuesta poner una cafetería: calculadora gratis"
+  description="Calcula cuánto cuesta poner una cafetería en tu moneda: equipo, local, permisos, primer inventario y meses de reserva, con un ejemplo ya lleno."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>¿Cuánto cuesta poner una cafetería? Haz la cuenta en tu moneda</h1>
+  <p class="lead">Cuánto cuesta poner una cafetería depende de tu ciudad, tu local y tu equipo, así que aquí no hay un precio de catálogo: hay una calculadora. Escribe tus cotizaciones renglón por renglón y te da el total, en tu moneda, y en cuántos meses lo recuperas.</p>
+
+  <section class="tool" id="calculadora" aria-label="Calculadora de inversión para una cafetería">
+    <form id="inv" novalidate>
+      <p class="lbl">1 · La inversión inicial</p>
+      <div class="inv-grid">
+        {RENGLONES.map((c) => (
+          <div class="campo">
+            <label for={c.id}>{c.l}</label>
+            <input id={c.id} name={c.id} type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+            <p class="ayuda">{c.h}</p>
+          </div>
+        ))}
+        <div class="campo">
+          <label for="reserva">Meses de reserva (capital de trabajo)</label>
+          <input id="reserva" name="reserva" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+          <p class="ayuda">Meses de gastos fijos guardados para los primeros meses.</p>
+        </div>
+      </div>
+      <p class="lbl">2 · Tu venta esperada</p>
+      <p class="inv-ej"><button type="button" class="btn sec mini" id="ejemplo">Cargar el ejemplo del plan de negocio</button> <span class="ejemplo" id="ej-marca" hidden>Ejemplo: números del plan de negocio, no de ningún mercado</span></p>
+      <div class="inv-grid">
+        {VENTA.map((c) => (
+          <div class="campo">
+            <label for={c.id}>{c.l}</label>
+            <input id={c.id} name={c.id} type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+            {c.h && <p class="ayuda">{c.h}</p>}
+          </div>
+        ))}
+      </div>
+    </form>
+    <div class="res" id="res" aria-live="polite">
+      <div class="tabla inv-t"><table>
+        <tbody>
+          <tr><th>Inversión en renglones</th><td id="r-sub">0</td></tr>
+          <tr><th>Reserva (meses × gastos fijos)</th><td id="r-col">0</td></tr>
+          <tr class="tot"><th>Total para abrir</th><td id="r-tot">0</td></tr>
+          <tr><th>Ganancia esperada del mes</th><td id="r-gan">0</td></tr>
+          <tr><th>Clientes al día para no perder</th><td id="r-eq">—</td></tr>
+          <tr class="tot"><th>Meses para recuperar la inversión</th><td id="r-mes">—</td></tr>
+        </tbody>
+      </table></div>
+      <p id="r-frase">Escribe tus cotizaciones y tu venta esperada. La cuenta se hace sola.</p>
+    </div>
+  </section>
+
+  <article class="prosa">
+    <h2>¿Cuánto cuesta poner una cafetería pequeña?</h2>
+    <p>Lo que cuesten sus renglones, y ese número solo lo puedes sacar tú. Una cafetería pequeña de barrio, un carrito o una de especialidad con cocina tienen inversiones muy distintas, y la misma máquina cambia de precio de un país a otro. Por eso esta página no te da un promedio: te da la lista de renglones y la cuenta. Pide al menos tres cotizaciones de cada equipo grande, anota la más alta y llénala arriba.</p>
+
+    <h2>La inversión inicial, renglón por renglón</h2>
+    <p>Los renglones son los mismos de la sección «Inversión inicial» de la <a href="/plan-de-negocio-cafeteria/">plantilla de plan de negocio para cafetería</a>, más el marketing de apertura: equipo; remodelación e instalaciones; mobiliario y decoración; depósito y primer mes de renta; trámites y permisos; primer inventario de café, leche, comida y desechables; y el colchón para cubrir los primeros meses de gastos fijos. Si un renglón no aplica, déjalo en cero, pero no lo borres de la lista sin preguntar: los permisos y la reserva son los que más se olvidan.</p>
+
+    <h2>Equipo para cafetería: lo que más pesa</h2>
+    <p>En casi toda cafetería, el equipo es el renglón más grande: la máquina de espresso, el molino, la refrigeración y lo que necesites para tu menú. No compres por catálogo: arma primero la lista según el tamaño de tu negocio con la guía de <a href="/equipo-para-cafeteria/">equipo para cafetería</a>, que la separa por carrito, cafetería chica y con cocina. Pregunta también por instalación, garantía y quién da el servicio cuando algo falla.</p>
+
+    <h2>Local, permisos y adecuación</h2>
+    <p>El local se paga dos veces antes de abrir: con el depósito y la renta del primer mes, y con la remodelación para que funcione como cafetería (agua, luz, gas, barra). Antes de firmar, confirma que el uso de suelo permite vender alimentos y pregunta en tu municipio o alcaldía qué trámites necesitas y cuánto tardan. Un permiso que tarda dos meses son dos meses de renta sin ventas.</p>
+
+    <h2>Los primeros meses: capital de trabajo</h2>
+    <p>El renglón que más se olvida es el que te deja seguir abierto: el capital de trabajo. Los primeros meses casi nunca se vende lo esperado, y la renta, los sueldos y los servicios se pagan igual. La calculadora lo cuenta como meses de reserva por tus gastos fijos del mes. Si dudas cuántos poner, pon más: es mejor cerrar el primer año con dinero guardado que cerrar la cafetería.</p>
+
+    <h2>¿En cuánto tiempo recuperas la inversión?</h2>
+    <p>Divide el total para abrir entre lo que te queda cada mes después de pagar todo. Con los números del ejemplo del plan de negocio (80 clientes al día, ticket de 70, 26 días, costo de un tercio y gastos fijos de 85,000, en tu moneda), la ganancia del mes es de unos 12,067:</p>
+    <p class="ejemplo">Ejemplo</p>
+    <p>Por cada 100,000 que inviertas, 100,000 ÷ 12,067 ≈ 8.3 meses para recuperarlo. Y con unos 70 clientes al día apenas cubres los gastos: diez clientes menos y la ganancia desaparece. Por eso el número que más mueve el plazo no está en la inversión, sino en cuántos de esos clientes vuelven. Los pasos completos, del concepto al primer día de caja, están en <a href="/como-poner-una-cafeteria/">cómo poner una cafetería</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Almendro />
+
+  <Sigue path={path} />
+</Base>
+
+<style is:global>
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 16px}
+.inv-ej{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.inv-t{background:transparent;border-color:#f4ead933}
+.inv-t table{min-width:0;color:var(--crema)}
+.inv-t th,.inv-t td{border-color:#f4ead933}
+.inv-t td{text-align:right;font-weight:700;white-space:nowrap}
+.inv-t .tot th,.inv-t .tot td{font-size:18px;font-weight:800}
+#r-frase{margin:0;font-size:16px}
+</style>
+
+<script>
+import { calcular, EJEMPLO_VENTA, RENGLONES, VENTA } from '../data/inversion';
+const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+const f = (n: number) => Math.round(n).toLocaleString('en-US');
+function leer(ids: string[]) { const o: Record<string, string> = {}; ids.forEach((k) => { o[k] = $(k).value; }); return o; }
+function pintar() {
+  const r = calcular(leer(RENGLONES.map((x) => x.id)), $('reserva').value, leer(VENTA.map((x) => x.id)));
+  $('r-sub').textContent = f(r.sub); $('r-col').textContent = f(r.colchon); $('r-tot').textContent = f(r.total);
+  $('r-gan').textContent = f(r.ganancia);
+  $('r-eq').textContent = r.equilibrio === null ? '—' : `unos ${f(r.equilibrio)}`;
+  $('r-mes').textContent = r.recupera === null ? '—' : r.recupera.toLocaleString('en-US', { maximumFractionDigits: 1 });
+  $('r-frase').textContent = r.recupera !== null
+    ? `Con ${f(r.total)} para abrir y ${f(r.ganancia)} de ganancia al mes, recuperas la inversión en unos ${r.recupera.toLocaleString('en-US', { maximumFractionDigits: 1 })} meses, si las ventas se sostienen.`
+    : r.ventas > 0 && r.ganancia <= 0 ? 'Con esa venta, el mes no alcanza a cubrir los gastos fijos: revisa clientes al día, ticket o gastos antes de invertir.'
+    : r.ventas > 0 ? 'Falta la inversión: escribe tus cotizaciones en los renglones de arriba.'
+    : 'Escribe tus cotizaciones y tu venta esperada. La cuenta se hace sola.';
+}
+$('inv').addEventListener('input', (e) => { if (VENTA.some((x) => x.id === (e.target as HTMLElement).id)) $('ej-marca').hidden = true; pintar(); });
+$('ejemplo').addEventListener('click', () => {
+  (Object.keys(EJEMPLO_VENTA) as (keyof typeof EJEMPLO_VENTA)[]).forEach((k) => { $(k).value = EJEMPLO_VENTA[k]; });
+  $('ej-marca').hidden = false; pintar();
+});
+pintar();
+</script>
