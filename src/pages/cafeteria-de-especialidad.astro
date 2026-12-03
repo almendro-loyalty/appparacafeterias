@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Migas from '../components/Migas.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/cafeteria-de-especialidad/';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Cafetería de especialidad', path }];
 const faq = [
@@ -105,5 +106,6 @@ const faq = [
     <h2>Preguntas frecuentes</h2>
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </article>
+  <BloqueGuia tema="claro qué hace a una cafetería de especialidad" ruta="/cafeteria-de-especialidad/" />
   <Sigue path={path} />
 </Base>

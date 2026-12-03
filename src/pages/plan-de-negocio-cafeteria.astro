@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Migas from '../components/Migas.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/plan-de-negocio-cafeteria/';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Plan de negocio para cafetería', path }];
 const secciones = [
@@ -99,6 +100,7 @@ const faq = [
     <h2>Preguntas frecuentes</h2>
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </article>
+  <BloqueGuia tema="tu plan de negocio" ruta="/plan-de-negocio-cafeteria/" />
   <Sigue path={path} />
 </Base>
 
